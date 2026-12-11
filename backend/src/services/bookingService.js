@@ -2,14 +2,18 @@ import mongoose from "mongoose";
 import Event from "../models/Event.js";
 import Booking from "../models/Booking.js";
 import { HttpError, validObjectId } from "../utils/errors.js";
+
+function validateTicketQuantity(tickets) {
+  if (!Number.isInteger(tickets) || tickets < 1) {
+    throw new HttpError(400, "Ticket count must be a positive integer");
+  }
+}
 export async function bookTickets(eventId, userId, tickets) {
   if (!validObjectId(eventId)) {
     throw new HttpError(400, "Invalid event ID");
   }
 
-  if (!Number.isInteger(tickets) || tickets < 1) {
-    throw new HttpError(400, "Ticket count must be a positive integer");
-  }
+  validateTicketQuantity(tickets);
 
   const session = await mongoose.startSession();
 
