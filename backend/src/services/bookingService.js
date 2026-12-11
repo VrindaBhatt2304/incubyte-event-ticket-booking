@@ -3,8 +3,16 @@ import Event from "../models/Event.js";
 import Booking from "../models/Booking.js";
 import { HttpError, validObjectId } from "../utils/errors.js";
 export async function bookTickets(eventId, userId, tickets) {
-  if (!validObjectId(eventId)) throw new HttpError(400, "Invalid event ID");
+  if (!validObjectId(eventId)) {
+    throw new HttpError(400, "Invalid event ID");
+  }
+
+  if (!Number.isInteger(tickets) || tickets < 1) {
+    throw new HttpError(400, "Ticket count must be a positive integer");
+  }
+
   const session = await mongoose.startSession();
+
   try {
     let booking;
     await session.withTransaction(async () => {
