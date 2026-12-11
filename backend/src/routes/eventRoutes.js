@@ -1,19 +1,15 @@
+import { Router } from "express";
 
-import { Router } from 'express';
+import { requireAuth, requireAdmin } from "../middleware/auth.js";
 
-import {
-  requireAuth,
-  requireAdmin,
-} from '../middleware/auth.js';
-
-import { validate } from '../middleware/validate.js';
+import { validate } from "../middleware/validate.js";
 
 import {
   eventSchema,
   eventUpdateSchema,
   ticketsSchema,
   seatsSchema,
-} from '../validators/schemas.js';
+} from "../validators/schemas.js";
 
 import {
   listEvents,
@@ -22,9 +18,9 @@ import {
   updateEvent,
   deleteEvent,
   addSeats,
-} from '../controllers/eventController.js';
+} from "../controllers/eventController.js";
 
-import { book } from '../controllers/bookingController.js';
+import { book } from "../controllers/bookingController.js";
 
 const router = Router();
 
@@ -33,48 +29,37 @@ const router = Router();
 // ============================================
 
 // View upcoming events without logging in
-router.get('/', listEvents);
+router.get("/", listEvents);
 
 // Search and filter events without logging in
-router.get('/search', searchEvents);
+router.get("/search", searchEvents);
 
 // ============================================
 // ADMIN ROUTES
 // ============================================
 
 // Create an event
-router.post(
-  '/',
-  requireAuth,
-  requireAdmin,
-  validate(eventSchema),
-  createEvent
-);
+router.post("/", requireAuth, requireAdmin, validate(eventSchema), createEvent);
 
 // Update an event
 router.put(
-  '/:id',
+  "/:id",
   requireAuth,
   requireAdmin,
   validate(eventUpdateSchema),
-  updateEvent
+  updateEvent,
 );
 
 // Delete an event
-router.delete(
-  '/:id',
-  requireAuth,
-  requireAdmin,
-  deleteEvent
-);
+router.delete("/:id", requireAuth, requireAdmin, deleteEvent);
 
 // Add more seats to an event
 router.post(
-  '/:id/add-seats',
+  "/:id/add-seats",
   requireAuth,
   requireAdmin,
   validate(seatsSchema),
-  addSeats
+  addSeats,
 );
 
 // ============================================
@@ -82,11 +67,6 @@ router.post(
 // ============================================
 
 // Book tickets for an event
-router.post(
-  '/:id/book',
-  requireAuth,
-  validate(ticketsSchema),
-  book
-);
+router.post("/:id/book", requireAuth, validate(ticketsSchema), book);
 
 export default router;

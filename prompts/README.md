@@ -7,6 +7,7 @@
 This document summarizes the testing, debugging, and verification performed during development of Gatherly, an Event Ticket Booking System built for the Incubyte assessment.
 
 **Technologies used:**
+
 - Backend: Jest, Supertest, MongoDB Memory Server
 - Frontend: Vitest, React Testing Library
 - Database: MongoDB with transaction support
@@ -14,10 +15,10 @@ This document summarizes the testing, debugging, and verification performed duri
 **Final automated test results:**
 
 | Component | Test Suites | Passing Tests |
-|---|---:|---:|
-| Backend | 3 | 40 |
-| Frontend | 7 | 65 |
-| **Total** | **10** | **105** |
+| --------- | ----------: | ------------: |
+| Backend   |           3 |            40 |
+| Frontend  |           7 |            65 |
+| **Total** |      **10** |       **105** |
 
 All 105 automated tests passed during final verification.
 
@@ -42,6 +43,7 @@ Backend tests covered:
 **Initial behavior:** The event router required authentication for all endpoints, including event discovery.
 
 **Test cases added:**
+
 - Guests can retrieve upcoming events.
 - Guests can search events.
 - Unauthenticated users cannot create events.
@@ -76,6 +78,7 @@ After public access was implemented, this expectation was no longer valid.
 ### Event Booking Components
 
 Tested:
+
 - Event availability and sold-out states
 - Prevention of booking started events
 - Ticket quantity limits
@@ -87,6 +90,7 @@ Tested:
 ### Homepage and Event Filters
 
 Tested:
+
 - Start-date filtering
 - End-date filtering
 - Minimum and maximum price filtering
@@ -96,6 +100,7 @@ Tested:
 ### Booking History and Cancellation
 
 Tested:
+
 - Loading and empty states
 - Displaying booking history
 - Successful cancellation
@@ -107,6 +112,7 @@ Tested:
 ### Admin Dashboard
 
 Tested:
+
 - Event listing and empty states
 - Event creation
 - Duplicate event code errors
@@ -120,6 +126,7 @@ Tested:
 ### Authentication and Protected Routes
 
 Tested:
+
 - Login and registration
 - Authentication errors
 - Disabled submission during pending requests

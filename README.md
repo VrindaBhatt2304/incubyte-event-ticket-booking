@@ -54,20 +54,20 @@ The backend integration tests use `mongodb-memory-server` replica set and may do
 
 ## REST API
 
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | `/api/auth/register` | Public |
-| POST | `/api/auth/login` | Public |
-| GET | `/api/auth/me` | User |
-| GET | `/api/events` | User |
-| GET | `/api/events/search` | User |
-| POST | `/api/events` | Admin |
-| PUT | `/api/events/:id` | Admin |
-| DELETE | `/api/events/:id` | Admin |
-| POST | `/api/events/:id/add-seats` | Admin |
-| POST | `/api/events/:id/book` | User |
-| GET | `/api/bookings/me` | User |
-| POST | `/api/bookings/:id/cancel` | Booking owner |
+| Method | Endpoint                    | Access        |
+| ------ | --------------------------- | ------------- |
+| POST   | `/api/auth/register`        | Public        |
+| POST   | `/api/auth/login`           | Public        |
+| GET    | `/api/auth/me`              | User          |
+| GET    | `/api/events`               | User          |
+| GET    | `/api/events/search`        | User          |
+| POST   | `/api/events`               | Admin         |
+| PUT    | `/api/events/:id`           | Admin         |
+| DELETE | `/api/events/:id`           | Admin         |
+| POST   | `/api/events/:id/add-seats` | Admin         |
+| POST   | `/api/events/:id/book`      | User          |
+| GET    | `/api/bookings/me`          | User          |
+| POST   | `/api/bookings/:id/cancel`  | Booking owner |
 
 Use `Authorization: Bearer <JWT>` for protected endpoints. Booking request body: `{"tickets":2}`. Add seats body: `{"seats":50}`. Event codes are unique. Events have `code`, `name`, `venue`, `category`, `date`, `price`, `seatsAvailable`.
 
@@ -80,7 +80,6 @@ Use `Authorization: Bearer <JWT>` for protected endpoints. Booking request body:
 - The frontend uses client-side filtering; the API offers richer server-side search.
 - Monetary values use JavaScript numbers per assessment scope. For production payments, store minor currency units as integers.
 
-
 ## Test Report
 
 The application has been tested using Jest, Supertest,
@@ -89,10 +88,10 @@ React Testing Library, and Vitest.
 ### Automated Test Results
 
 | Component | Test Suites | Passing Tests |
-|-----------|-------------|---------------|
-| Backend | 3 | 40 |
-| Frontend | 7 | 65 |
-| Total | 10 | 105 |
+| --------- | ----------- | ------------- |
+| Backend   | 3           | 40            |
+| Frontend  | 7           | 65            |
+| Total     | 10          | 105           |
 
 All 105 automated tests passed during final verification.
 
@@ -128,54 +127,66 @@ The following workflows were verified in the browser:
 - Seat inventory restoration
 - Authentication and protected routes
 
-
 ## Screenshots
 
 ### 1. Homepage
+
 ![Homepage](screenshots/1.HomePage.png)
 
 ### 2. Login
+
 ![Login](screenshots/2.Login.png)
 
 ### 3. Homepage After Login
+
 ![Homepage After Login](screenshots/3.LandingPageAfterLogin.png)
 
 ### 4. Event Search
+
 ![Event Search](screenshots/4.Searching.png)
 
 ### 5. Date Filtering
+
 ![Date Filtering](screenshots/5.FilterUsingDate.png)
 
 ### 6. Price Filtering
+
 ![Price Filtering](screenshots/6.FilterUsingPrice.png)
 
 ### 7. Event Listing
+
 ![Event Listing](screenshots/7.EventListing.png)
 
 ### 8. Ticket Booking
+
 ![Ticket Booking](screenshots/8.BookingTicket.png)
 
 ### 9. My Bookings
+
 ![My Bookings](screenshots/9.Bookings.png)
 
 ### 10. Cancel Booking
+
 ![Cancel Booking](screenshots/10.CancelBooking.png)
 
 ### 11. Cancelled Booking
+
 ![Cancelled Booking](screenshots/11.BookingCancelled.png)
 
 ### 12. Admin Dashboard
+
 ![Admin Dashboard](screenshots/12.AdminCorner.png)
 
 ### 13. Admin Event Management
-![Admin Event Management](screenshots/13.EventsAddedByAdmin.png)
 
+![Admin Event Management](screenshots/13.EventsAddedByAdmin.png)
 
 ## My AI Usage
 
 ## My AI Usage
 
 ### AI Tool Used
+
 ChatGPT (OpenAI)
 
 ### How I Used AI
@@ -216,10 +227,10 @@ I reviewed the suggested changes, applied fixes, and reran the relevant tests to
 ### Final Testing Results
 
 | Component | Tests Passed |
-|---|---:|
-| Backend | 40 |
-| Frontend | 65 |
-| **Total** | **105** |
+| --------- | -----------: |
+| Backend   |           40 |
+| Frontend  |           65 |
+| **Total** |      **105** |
 
 Frontend statement coverage reached **96.14%**, with **89.81% branch coverage**.
 
@@ -240,4 +251,3 @@ A retrospective summary of testing and debugging is available in:
 `prompts/README.md`
 
 This document is not an unedited AI conversation transcript. The complete original AI-assisted development conversations remain a separate submission requirement.
-

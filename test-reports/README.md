@@ -2,14 +2,13 @@
 
 ## Test Results
 
-| Component | Framework | Test Suites | Passing Tests |
-|---|---|---:|---:|
-| Backend | Jest + Supertest | 3 | 40 |
-| Frontend | Vitest + React Testing Library | 7 | 65 |
-| **Total** | | **10** | **105** |
+| Component | Framework                      | Test Suites | Passing Tests |
+| --------- | ------------------------------ | ----------: | ------------: |
+| Backend   | Jest + Supertest               |           3 |            40 |
+| Frontend  | Vitest + React Testing Library |           7 |            65 |
+| **Total** |                                |      **10** |       **105** |
 
 ## Coverage Reports
-
 
 ### Backend Coverage
 

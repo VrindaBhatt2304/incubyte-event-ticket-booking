@@ -1,18 +1,17 @@
-
-import { useEffect, useRef, useState } from 'react';
-import { Plus, Trash2, Pencil, Armchair } from 'lucide-react';
-import api, { errorText } from '../services/api';
+import { useEffect, useRef, useState } from "react";
+import { Plus, Trash2, Pencil, Armchair } from "lucide-react";
+import api, { errorText } from "../services/api";
 
 const empty = {
-  code: '',
-  name: '',
-  venue: '',
-  category: 'concert',
-  date: '',
+  code: "",
+  name: "",
+  venue: "",
+  category: "concert",
+  date: "",
   price: 0,
   seatsAvailable: 0,
-  description: '',
-  imageUrl: '',
+  description: "",
+  imageUrl: "",
 };
 
 export default function Admin() {
@@ -20,8 +19,8 @@ export default function Admin() {
   const [form, setForm] = useState(empty);
   const [editing, setEditing] = useState(null);
 
-  const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
@@ -32,7 +31,7 @@ export default function Admin() {
     setLoading(true);
 
     try {
-      const response = await api.get('/events');
+      const response = await api.get("/events");
       setEvents(response.data.events);
     } catch (e) {
       setError(errorText(e));
@@ -59,17 +58,14 @@ export default function Admin() {
 
     submittingRef.current = true;
     setSubmitting(true);
-    setError('');
-    setNotice('');
+    setError("");
+    setNotice("");
 
     try {
       const eventDate = new Date(form.date);
 
-      if (
-        !form.date ||
-        Number.isNaN(eventDate.getTime())
-      ) {
-        setError('Please enter a valid event date');
+      if (!form.date || Number.isNaN(eventDate.getTime())) {
+        setError("Please enter a valid event date");
         return;
       }
 
@@ -77,17 +73,12 @@ export default function Admin() {
       const seatsAvailable = Number(form.seatsAvailable);
 
       if (!Number.isFinite(price) || price < 0) {
-        setError('Ticket price must be a non-negative number');
+        setError("Ticket price must be a non-negative number");
         return;
       }
 
-      if (
-        !Number.isInteger(seatsAvailable) ||
-        seatsAvailable < 0
-      ) {
-        setError(
-          'Available seats must be a non-negative whole number'
-        );
+      if (!Number.isInteger(seatsAvailable) || seatsAvailable < 0) {
+        setError("Available seats must be a non-negative whole number");
         return;
       }
 
@@ -103,15 +94,13 @@ export default function Admin() {
       if (wasEditing) {
         await api.put(`/events/${editing}`, payload);
       } else {
-        await api.post('/events', payload);
+        await api.post("/events", payload);
       }
 
       setForm({ ...empty });
       setEditing(null);
 
-      setNotice(
-        wasEditing ? 'Event updated' : 'Event created'
-      );
+      setNotice(wasEditing ? "Event updated" : "Event created");
 
       await load();
     } catch (e) {
@@ -124,42 +113,37 @@ export default function Admin() {
 
   async function remove(id) {
     const confirmed = window.confirm(
-      'Delete this event? Existing bookings will retain their records but the event details will be unavailable.'
+      "Delete this event? Existing bookings will retain their records but the event details will be unavailable.",
     );
 
     if (!confirmed) return;
 
-    setError('');
-    setNotice('');
+    setError("");
+    setNotice("");
 
     try {
       await api.delete(`/events/${id}`);
       await load();
-      setNotice('Event deleted');
+      setNotice("Event deleted");
     } catch (e) {
       setError(errorText(e));
     }
   }
 
   async function addSeats(id) {
-    const value = window.prompt(
-      'How many seats would you like to add?'
-    );
+    const value = window.prompt("How many seats would you like to add?");
 
     if (value === null) return;
 
     const seats = Number(value);
 
-    if (
-      !Number.isInteger(seats) ||
-      seats < 1
-    ) {
-      setError('Enter a positive whole number');
+    if (!Number.isInteger(seats) || seats < 1) {
+      setError("Enter a positive whole number");
       return;
     }
 
-    setError('');
-    setNotice('');
+    setError("");
+    setNotice("");
 
     try {
       await api.post(`/events/${id}/add-seats`, {
@@ -167,7 +151,7 @@ export default function Admin() {
       });
 
       await load();
-      setNotice('Seats added successfully');
+      setNotice("Seats added successfully");
     } catch (e) {
       setError(errorText(e));
     }
@@ -181,39 +165,37 @@ export default function Admin() {
       name: event.name,
       venue: event.venue,
       category: event.category,
-      date: new Date(event.date)
-        .toISOString()
-        .slice(0, 16),
+      date: new Date(event.date).toISOString().slice(0, 16),
       price: event.price,
       seatsAvailable: event.seatsAvailable,
-      description: event.description || '',
-      imageUrl: event.imageUrl || '',
+      description: event.description || "",
+      imageUrl: event.imageUrl || "",
     });
 
-    setError('');
-    setNotice('');
+    setError("");
+    setNotice("");
 
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: "smooth",
     });
   }
 
   function cancelEdit() {
     setEditing(null);
     setForm({ ...empty });
-    setError('');
-    setNotice('');
+    setError("");
+    setNotice("");
   }
 
   const fields = [
-    ['code', 'Event code'],
-    ['name', 'Event name'],
-    ['venue', 'Venue'],
-    ['date', 'Date & time'],
-    ['price', 'Ticket price (₹)'],
-    ['seatsAvailable', 'Available seats'],
-    ['imageUrl', 'Image URL (optional)'],
+    ["code", "Event code"],
+    ["name", "Event name"],
+    ["venue", "Venue"],
+    ["date", "Date & time"],
+    ["price", "Ticket price (₹)"],
+    ["seatsAvailable", "Available seats"],
+    ["imageUrl", "Image URL (optional)"],
   ];
 
   return (
@@ -222,19 +204,14 @@ export default function Admin() {
         Event operations
       </p>
 
-      <h1 className="mt-2 text-4xl font-black">
-        Admin Dashboard
-      </h1>
+      <h1 className="mt-2 text-4xl font-black">Admin Dashboard</h1>
 
       <p className="mt-2 text-slate-500">
         Create and manage your event inventory.
       </p>
 
       {error && (
-        <p
-          role="alert"
-          className="mt-6 rounded-xl bg-red-50 p-4 text-red-700"
-        >
+        <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-red-700">
           {error}
         </p>
       )}
@@ -254,30 +231,25 @@ export default function Admin() {
         className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
       >
         <h2 className="mb-5 text-xl font-bold">
-          {editing ? 'Edit event' : 'Create an event'}
+          {editing ? "Edit event" : "Create an event"}
         </h2>
 
         <div className="grid gap-4 md:grid-cols-2">
           {fields.map(([key, label]) => {
-            const isOptional = key === 'imageUrl';
-            const isNumber =
-              key === 'price' ||
-              key === 'seatsAvailable';
+            const isOptional = key === "imageUrl";
+            const isNumber = key === "price" || key === "seatsAvailable";
 
             const type =
-              key === 'date'
-                ? 'datetime-local'
+              key === "date"
+                ? "datetime-local"
                 : isNumber
-                  ? 'number'
-                  : key === 'imageUrl'
-                    ? 'url'
-                    : 'text';
+                  ? "number"
+                  : key === "imageUrl"
+                    ? "url"
+                    : "text";
 
             return (
-              <label
-                key={key}
-                className="text-sm font-semibold"
-              >
+              <label key={key} className="text-sm font-semibold">
                 {label}
 
                 <input
@@ -285,16 +257,14 @@ export default function Admin() {
                   type={type}
                   min={isNumber ? 0 : undefined}
                   step={
-                    key === 'price'
-                      ? 'any'
-                      : key === 'seatsAvailable'
-                        ? '1'
+                    key === "price"
+                      ? "any"
+                      : key === "seatsAvailable"
+                        ? "1"
                         : undefined
                   }
                   value={form[key]}
-                  onChange={(e) =>
-                    updateForm(key, e.target.value)
-                  }
+                  onChange={(e) => updateForm(key, e.target.value)}
                   disabled={submitting}
                   className="mt-2 w-full rounded-xl border border-slate-200 p-3 outline-none focus:border-indigo-500 disabled:opacity-60"
                 />
@@ -304,37 +274,27 @@ export default function Admin() {
 
           <label className="text-sm font-semibold">
             Category
-
             <select
               value={form.category}
-              onChange={(e) =>
-                updateForm('category', e.target.value)
-              }
+              onChange={(e) => updateForm("category", e.target.value)}
               disabled={submitting}
               className="mt-2 w-full rounded-xl border border-slate-200 p-3 disabled:opacity-60"
             >
-              {[
-                'concert',
-                'conference',
-                'sports',
-                'theatre',
-                'other',
-              ].map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
+              {["concert", "conference", "sports", "theatre", "other"].map(
+                (category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ),
+              )}
             </select>
           </label>
 
           <label className="text-sm font-semibold md:col-span-2">
             Description
-
             <textarea
               value={form.description}
-              onChange={(e) =>
-                updateForm('description', e.target.value)
-              }
+              onChange={(e) => updateForm("description", e.target.value)}
               disabled={submitting}
               className="mt-2 w-full rounded-xl border border-slate-200 p-3 disabled:opacity-60"
               rows={3}
@@ -351,10 +311,10 @@ export default function Admin() {
             <Plus size={18} />
 
             {submitting
-              ? 'Saving...'
+              ? "Saving..."
               : editing
-                ? 'Save changes'
-                : 'Create event'}
+                ? "Save changes"
+                : "Create event"}
           </button>
 
           {editing && (
@@ -394,17 +354,14 @@ export default function Admin() {
                   {event.code}
                 </p>
 
-                <h3 className="text-lg font-bold">
-                  {event.name}
-                </h3>
+                <h3 className="text-lg font-bold">{event.name}</h3>
 
                 <p className="text-sm text-slate-500">
                   {event.venue}
-                  {' · '}
+                  {" · "}
                   {new Date(event.date).toLocaleDateString()}
-                  {' · '}
-                  ₹{event.price}
-                  {' · '}
+                  {" · "}₹{event.price}
+                  {" · "}
                   {event.seatsAvailable} seats
                 </p>
               </div>
