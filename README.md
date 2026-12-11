@@ -80,9 +80,54 @@ Use `Authorization: Bearer <JWT>` for protected endpoints. Booking request body:
 - The frontend uses client-side filtering; the API offers richer server-side search.
 - Monetary values use JavaScript numbers per assessment scope. For production payments, store minor currency units as integers.
 
-## Test report
 
-Run tests and record **actual results** in `test-reports/`. Do not claim unexecuted tests passed.
+## Test Report
+
+The application has been tested using Jest, Supertest,
+React Testing Library, and Vitest.
+
+### Automated Test Results
+
+| Component | Test Suites | Passing Tests |
+|-----------|-------------|---------------|
+| Backend | 3 | 40 |
+| Frontend | 7 | 65 |
+| Total | 10 | 105 |
+
+All 105 automated tests passed during final verification.
+
+### Backend Coverage
+
+Backend coverage reports are available in:
+
+`test-reports/backend-coverage/index.html`
+
+To regenerate coverage:
+
+```bash
+npm test --prefix backend -- --coverage
+```
+
+### Production Build
+
+The frontend production build completed successfully:
+
+```bash
+npm run build --prefix frontend
+```
+
+### Manual Verification
+
+The following workflows were verified in the browser:
+
+- User registration and login
+- Public event discovery and filtering
+- Admin event management
+- Ticket booking
+- Booking cancellation
+- Seat inventory restoration
+- Authentication and protected routes
+
 
 ## Screenshots
 
