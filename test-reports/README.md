@@ -10,15 +10,30 @@
 
 ## Coverage Reports
 
-### Backend
 
-[View Backend Coverage](backend-coverage/index.html)
+### Backend Coverage
 
-### Frontend
+Backend coverage reports are available in:
 
-[View Frontend Coverage](frontend-coverage/index.html)
+`test-reports/backend-coverage/index.html`
 
-Coverage reports are generated from the automated test suites and show statement, branch, function, and line coverage.
+To regenerate backend coverage:
+
+```bash
+npm run test:coverage --prefix backend
+```
+
+### Frontend Coverage
+
+Frontend coverage reports are available in:
+
+`test-reports/frontend-coverage/index.html`
+
+To regenerate frontend coverage:
+
+```bash
+npm test --prefix frontend -- --coverage --coverage.reporter=html --coverage.reporter=text --coverage.reportsDirectory=../test-reports/frontend-coverage
+```
 
 ## Run Tests
 

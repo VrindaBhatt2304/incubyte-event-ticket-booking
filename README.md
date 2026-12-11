@@ -131,20 +131,113 @@ The following workflows were verified in the browser:
 
 ## Screenshots
 
-Add screenshots of the **running application** in `screenshots/` before submission.
+### 1. Homepage
+![Homepage](screenshots/1.HomePage.png)
+
+### 2. Login
+![Login](screenshots/2.Login.png)
+
+### 3. Homepage After Login
+![Homepage After Login](screenshots/3.LandingPageAfterLogin.png)
+
+### 4. Event Search
+![Event Search](screenshots/4.Searching.png)
+
+### 5. Date Filtering
+![Date Filtering](screenshots/5.FilterUsingDate.png)
+
+### 6. Price Filtering
+![Price Filtering](screenshots/6.FilterUsingPrice.png)
+
+### 7. Event Listing
+![Event Listing](screenshots/7.EventListing.png)
+
+### 8. Ticket Booking
+![Ticket Booking](screenshots/8.BookingTicket.png)
+
+### 9. My Bookings
+![My Bookings](screenshots/9.Bookings.png)
+
+### 10. Cancel Booking
+![Cancel Booking](screenshots/10.CancelBooking.png)
+
+### 11. Cancelled Booking
+![Cancelled Booking](screenshots/11.BookingCancelled.png)
+
+### 12. Admin Dashboard
+![Admin Dashboard](screenshots/12.AdminCorner.png)
+
+### 13. Admin Event Management
+![Admin Event Management](screenshots/13.EventsAddedByAdmin.png)
+
 
 ## My AI Usage
 
-**Tool:** ChatGPT. AI helped draft the initial MERN application structure, API implementation, tests, UI, and README. This code must be independently reviewed, run, debugged, and revised by the candidate. The actual prompts/conversation transcript must be saved unedited in `prompts/` as required by the assessment. Document further tools and uses here, including what was accepted, changed, or rejected and how AI affected development.
+## My AI Usage
 
-**Important:** This generated repository is a single initial code drop, **not evidence of Red–Green–Refactor TDD**. Do not manufacture test-first Git commits. For assessment compliance, work through features with authentic failing tests, implementations and refactors and preserve actual commit history. Start a new repository after receiving the assessment and use the required AI co-author trailers for AI-assisted commits.
+### AI Tool Used
+ChatGPT (OpenAI)
 
-## Submission checklist
+### How I Used AI
 
-- [ ] Create a fresh repository dated after assessment receipt
-- [ ] Execute tests, fix issues and save genuine test report
-- [ ] Document actual TDD cycles with authentic Git commits
-- [ ] Save all original AI conversations in `prompts/`
-- [ ] Add screenshots and complete setup instructions
-- [ ] Include AI co-authorship trailers on AI-assisted commits
-- [ ] Submit public GitHub URL or verified Git bundle
+I used ChatGPT during the development of Gatherly for implementation assistance, test case generation, debugging, and code review. A significant part of my AI-assisted workflow focused on improving test coverage, identifying edge cases, and validating application behavior.
+
+### Test-Driven Development and Testing
+
+I used ChatGPT to help identify meaningful test scenarios and develop automated tests for both the frontend and backend.
+
+**Backend Testing — Jest and Supertest**
+
+- Tested user authentication and authorization.
+- Verified admin-only event management operations.
+- Tested booking validation, seat availability, and concurrent booking scenarios.
+- Verified booking cancellation, ownership restrictions, and seat restoration.
+- Added regression tests for public event discovery and protected operations.
+
+**Frontend Testing — Vitest and React Testing Library**
+
+- Tested event cards, ticket booking, and quantity validation.
+- Verified event search, date filtering, and price filtering.
+- Tested authentication, session persistence, and protected routes.
+- Verified admin event management functionality.
+- Tested booking history, cancellation, and error handling.
+
+### Debugging and Improvements
+
+AI assistance helped me investigate several issues discovered during testing, including:
+
+- Public event endpoints incorrectly requiring authentication.
+- Authentication rate limiting interfering with integration tests.
+- Outdated test expectations after changing endpoint access.
+- Duplicate form submissions and booking cancellation requests.
+
+I reviewed the suggested changes, applied fixes, and reran the relevant tests to verify the results.
+
+### Final Testing Results
+
+| Component | Tests Passed |
+|---|---:|
+| Backend | 40 |
+| Frontend | 65 |
+| **Total** | **105** |
+
+Frontend statement coverage reached **96.14%**, with **89.81% branch coverage**.
+
+The generated coverage reports are available in the `test-reports/` directory.
+
+### Reflection
+
+Using AI helped me explore edge cases, improve automated testing, and investigate failures more efficiently. It also reinforced the importance of validating AI-generated suggestions instead of assuming they are correct.
+
+During development, I encountered situations where the implementation and test expectations did not match. Resolving these issues required examining the application behavior, updating the relevant code, and rerunning the tests.
+
+The repository contains a completed initial implementation commit, so its history does not demonstrate every earlier Red–Green–Refactor cycle. The testing and debugging process is documented separately in `prompts/testing-history.md`.
+
+### AI Conversation Documentation
+
+A retrospective summary of testing and debugging is available in:
+
+`prompts/README.md`
+
+This document is not an unedited AI conversation transcript. The complete original AI-assisted development conversations remain a separate submission requirement.
+
