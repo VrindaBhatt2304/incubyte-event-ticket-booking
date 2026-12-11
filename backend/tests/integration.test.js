@@ -9,11 +9,13 @@ import {
   describe,
   it,
   expect,
+  jest,
 } from "@jest/globals";
 import app from "../src/app.js";
 import User from "../src/models/User.js";
 import Event from "../src/models/Event.js";
 import Booking from "../src/models/Booking.js";
+import { bookTickets } from "../src/services/bookingService.js";
 
 let repl, adminToken, userToken, otherToken, eventId;
 const future = () => new Date(Date.now() + 86400000 * 5).toISOString();
@@ -435,4 +437,30 @@ describe("Public event access and authentication", () => {
     const event = await Event.findById(eventId);
     expect(event.seatsAvailable).toBe(3);
   });
+});
+
+describe("booking service validation (TDD)", () => {
+  it.each([0, -1, 1.5, "two", null, undefined])(
+    "rejects invalid ticket quantity %s before starting a transaction",
+    async (tickets) => {
+      const user = await User.findOne({ email: "alice@example.com" });
+
+      const startSessionSpy = jest.spyOn(mongoose, "startSession");
+
+      try {
+        await expect(
+          bookTickets(eventId, user._id, tickets),
+        ).rejects.toMatchObject({
+          status: 400,
+        });
+
+        expect(startSessionSpy).not.toHaveBeenCalled();
+
+        const event = await Event.findById(eventId);
+        expect(event.seatsAvailable).toBe(3);
+      } finally {
+        startSessionSpy.mockRestore();
+      }
+    },
+  );
 });
