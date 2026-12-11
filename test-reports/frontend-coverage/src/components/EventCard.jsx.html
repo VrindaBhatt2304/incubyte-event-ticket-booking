@@ -1,0 +1,94 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/components/EventCard.jsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/components</a> EventCard.jsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>3/3</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">75% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>6/8</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">50% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>1/2</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>3/3</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">27x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import {CalendarDays,MapPin,Ticket,ArrowUpRight} from 'lucide-react';
+const palettes={concert:'from-fuchsia-600 via-purple-700 to-indigo-900',conference:'from-sky-600 via-blue-700 to-indigo-900',sports:'from-orange-500 via-red-600 to-rose-900',theatre:'from-rose-600 via-pink-700 to-purple-900',other:'from-emerald-600 via-teal-700 to-cyan-900'};
+export default function EventCard({event,onBook}){const started=new Date(event.date)&lt;=new Date();const soldOut=event.seatsAvailable===0;return &lt;article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"&gt;&lt;div className={`relative flex h-44 items-end overflow-hidden bg-gradient-to-br ${palettes[event.category<span class="branch-0 cbranch-no" title="branch not covered" >]||palettes.other}</span> p-5 text-white`}&gt;{event.<span class="branch-0 cbranch-no" title="branch not covered" >imageUrl&amp;&amp;&lt;img src={event.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70"/&gt;}&lt;</span>div className="absolute -right-10 -top-14 h-52 w-52 rounded-full border-[32px] border-white/10"/&gt;&lt;div className="absolute -left-10 top-10 h-32 w-32 rounded-full border-[20px] border-white/10"/&gt;&lt;span className="relative rounded-full bg-white/20 px-3 py-1 text-xs font-bold capitalize backdrop-blur"&gt;{event.category}&lt;/span&gt;&lt;/div&gt;&lt;div className="p-5"&gt;&lt;h3 className="mb-3 line-clamp-1 text-xl font-bold"&gt;{event.name}&lt;/h3&gt;&lt;div className="space-y-2 text-sm text-slate-500"&gt;&lt;p className="flex items-center gap-2"&gt;&lt;CalendarDays size={16} className="text-indigo-500"/&gt;{new Date(event.date).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}&lt;/p&gt;&lt;p className="flex items-center gap-2"&gt;&lt;MapPin size={16} className="text-indigo-500"/&gt;{event.venue}&lt;/p&gt;&lt;/div&gt;&lt;div className="mt-5 flex items-end justify-between border-t border-slate-100 pt-4"&gt;&lt;div&gt;&lt;p className="text-xs text-slate-400"&gt;Starting from&lt;/p&gt;&lt;p className="text-xl font-black"&gt;₹{event.price.toLocaleString('en-IN')}&lt;/p&gt;&lt;p className="text-xs text-slate-400"&gt;{event.seatsAvailable} seats left&lt;/p&gt;&lt;/div&gt;&lt;button disabled={started||soldOut} onClick={<span class="fstat-no" title="function not covered" >()=&gt;onBook(event)} c</span>lassName="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"&gt;{soldOut?'Sold out':started?'Started':'Book now'}&lt;ArrowUpRight size={16}/&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-11T16:55:59.958Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

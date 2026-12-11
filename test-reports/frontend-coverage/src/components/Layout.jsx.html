@@ -1,0 +1,91 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/components/Layout.jsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/components</a> Layout.jsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>2/2</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">92.85% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>13/14</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">80% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>4/5</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>2/2</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import {Link,NavLink,useNavigate} from 'react-router-dom';import {Ticket,CalendarDays,LogOut,Shield,ArrowRight} from 'lucide-react';import {useAuth} from '../context/AuthContext';
+export default function Layout({children}){const {user,signOut}=useAuth();const navigate=useNavigate();return &lt;div className="min-h-screen bg-[#f7f8fc] text-slate-900"&gt;&lt;header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur"&gt;&lt;div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10"&gt;&lt;Link to="/" className="flex items-center gap-2 text-xl font-black tracking-tight"&gt;&lt;span className="rounded-xl bg-indigo-600 p-2 text-white"&gt;&lt;Ticket size={20}/&gt;&lt;/span&gt;gatherly&lt;span className="text-indigo-600"&gt;.&lt;/span&gt;&lt;/Link&gt;&lt;nav className="hidden items-center gap-8 text-sm font-semibold text-slate-500 sm:flex"&gt;&lt;NavLink to="/" end className={({isActive})=&gt;isActive?'text-indigo-600':'hover:text-slate-900'}&gt;Explore Events&lt;/NavLink&gt;{user&amp;&amp;&lt;NavLink to="/bookings" className={({isActive})=&gt;isActive?'text-indigo-600':'hover:text-slate-900'}&gt;My Bookings&lt;/NavLink&gt;}{user?.role==='admin'&amp;&amp;&lt;NavLink to="/admin" className={({isActive})=&gt;isActive?<span class="branch-0 cbranch-no" title="branch not covered" >'text-indigo-600':'hover:text-slate-900'}&gt;A</span>dmin&lt;/NavLink&gt;}&lt;/nav&gt;&lt;div className="flex items-center gap-3"&gt;{user?&lt;&gt;&lt;span className="hidden text-sm font-semibold text-slate-600 md:block"&gt;Hi, {user.name.split(' ')[0]}&lt;/span&gt;&lt;button aria-label="Log out" onClick={<span class="fstat-no" title="function not covered" >()=&gt;{signOut();navigate('/');}} c</span>lassName="rounded-xl border border-slate-200 p-2.5 hover:bg-slate-50"&gt;&lt;LogOut size={18}/&gt;&lt;/button&gt;&lt;/&gt;:&lt;&gt;&lt;Link to="/login" className="text-sm font-semibold text-slate-600"&gt;Log in&lt;/Link&gt;&lt;Link to="/register" className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"&gt;Sign up&lt;/Link&gt;&lt;/&gt;}&lt;/div&gt;&lt;/div&gt;&lt;/header&gt;{children}&lt;footer className="mt-20 border-t border-slate-200 bg-white"&gt;&lt;div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-slate-500 md:px-10"&gt;&lt;span className="font-bold text-slate-700"&gt;gatherly.&lt;/span&gt;&lt;span&gt;Make memories. Book experiences.&lt;/span&gt;&lt;span&gt;© {new Date().getFullYear()} Gatherly&lt;/span&gt;&lt;/div&gt;&lt;/footer&gt;&lt;/div&gt;}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-11T16:55:59.958Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    
